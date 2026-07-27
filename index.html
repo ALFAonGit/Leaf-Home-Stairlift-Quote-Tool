@@ -7,22 +7,8 @@
     <style>
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background-color: #f4f7f6; color: #333; margin: 0; padding: 0; }
         
-        /* LOGIN SCREEN STYLES */
-        #loginScreen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #121619; display: flex; align-items: center; justify-content: center; z-index: 9999; }
-        .login-card { background: #1e272e; padding: 40px; border-radius: 12px; text-align: center; max-width: 420px; width: 90%; box-shadow: 0 15px 35px rgba(0,0,0,0.8); border: 1px solid #2c3e50; }
-        .logo-img { width: 130px; height: 130px; object-fit: cover; border-radius: 50%; margin: 0 auto 15px auto; display: block; box-shadow: 0 4px 15px rgba(46, 204, 113, 0.2); border: 2px solid #2ecc71; }
-        .logo-text { font-size: 28px; font-weight: 800; margin-bottom: 2px; letter-spacing: -0.5px; color: #ffffff; }
-        .logo-text .blue { color: #2ecc71; }
-        .subtitle { color: #95a5a6; font-size: 14px; margin-top: 0; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; }
-        .confidential-warning { color: #e74c3c; font-size: 11px; font-weight: bold; text-transform: uppercase; margin-bottom: 25px; border-top: 1px solid #2c3e50; border-bottom: 1px solid #2c3e50; padding: 12px 0; letter-spacing: 0.5px; }
-        .login-card input { width: 100%; padding: 14px; margin-bottom: 15px; border: 2px solid #34495e; border-radius: 8px; font-size: 16px; box-sizing: border-box; background-color: #2c3e50; color: white; transition: 0.3s; }
-        .login-card input:focus { border-color: #2ecc71; outline: none; }
-        .login-card input::placeholder { color: #7f8c8d; }
-        .login-btn { width: 100%; background-color: #2ecc71; color: #121619; border: none; padding: 15px; font-size: 18px; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 6px rgba(46, 204, 113, 0.2); }
-        .login-btn:hover { background-color: #27ae60; }
-        
         /* MAIN APP STYLES */
-        #mainApp { display: none; padding: 20px; }
+        #mainApp { display: block; padding: 20px; }
         .container { max-width: 800px; margin: 0 auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
         h1, h2, h3 { color: #2c3e50; margin-top: 0; }
         .section { margin-bottom: 25px; padding: 20px; background: #fdfefe; border: 1px solid #e1e8ed; border-radius: 8px; }
@@ -52,32 +38,18 @@
         .toggle-btn { background-color: #7f8c8d; color: white; border: none; padding: 12px 15px; font-size: 16px; font-weight: bold; border-radius: 6px; cursor: pointer; width: 100%; margin-top: 10px; }
         .sub-text { font-size: 15px; color: #555; margin-bottom: 6px; }
         .breakdown-row { font-size: 15px; color: #2c3e50; display: flex; justify-content: space-between; margin-top: 8px; padding-left: 10px; border-left: 3px solid #2ecc71; }
+        .header-note { font-size: 12px; color: #7f8c8d; text-align: center; margin-top: 8px; }
+        .remove-select { margin-top: 8px; }
     </style>
 </head>
 <body>
-
-<div id="loginScreen">
-    <div class="login-card">
-        <img src="image.WEBP" alt="ALFA Industries LLC Logo" class="logo-img" onerror="this.style.display='none'">
-        <div class="logo-text">Stairlift <span class="blue">Price Calculator</span></div>
-        <p class="subtitle">by ALFA Industries LLC</p>
-        
-        <div class="confidential-warning">
-            Proprietary Sales Tool.<br>Authorized Personnel Only.
-        </div>
-        
-        <input type="text" id="usernameInput" placeholder="Rep Username">
-        <input type="password" id="passwordInput" placeholder="Password">
-        <button class="login-btn" onclick="checkLogin()">SECURE LOGIN</button>
-        <p id="loginError" style="color: #e74c3c; font-weight: bold; display: none; margin-top: 15px;">Invalid Username or Password</p>
-    </div>
-</div>
 
 <div id="mainApp">
     <div class="container">
         <div style="text-align: center; margin-bottom: 25px; border-bottom: 2px solid #ecf0f1; padding-bottom: 15px;">
             <h1 style="color: #2c3e50; font-size: 28px; margin-bottom: 5px;">Stairlift Price Calculator</h1>
             <p style="margin: 0; color: #7f8c8d; font-size: 14px; font-weight: bold; text-transform: uppercase;">by ALFA Industries LLC</p>
+            <p class="header-note">Price Book Effective 7.27.2026 • All sales require $500 non-discountable Admin Fee</p>
         </div>
 
         <div id="lifts-container"></div>
@@ -106,6 +78,15 @@
                 <select id="financePlan" onchange="calculate()">
                     <option value="-1" data-fee="0">-- Select a Plan --</option>
                     
+                    <!-- ========== 0% DEALER FEE PLANS FIRST ========== -->
+                    <optgroup label="★ 0% DEALER FEE PLANS (Best for Customer / Highest Commission)">
+                        <option value="0.0132" data-fee="0.0000">Plan 4132: 120 Mos @ 9.99% (1.32% PF, 0% Fee)</option>
+                        <option value="0.0181" data-fee="0.0000">Plan 4012: 84 Mos @ 12.99% (1.81% PF, 0% Fee)</option>
+                        <option value="0.0200" data-fee="0.0000">Foundation: Standard Rate 17.99% (2.00% PF, Free / 0% Fee)</option>
+                        <option value="0.01" data-fee="0.0000">Buy Deeper: 6 Month WPDI-580 FICO @ 11.95% (Standard / 0% listed Fee)</option>
+                    </optgroup>
+
+                    <!-- ========== WELLS FARGO ========== -->
                     <optgroup label="WELLS FARGO: No Interest w/ Reg Payments">
                         <option value="0.035" data-fee="0.0175">Plan 1148: 6 Mos No Int (3.5% Min Pymt, 1.75% Fee)</option>
                         <option value="0.035" data-fee="0.0375">Plan 1019: 12 Mos No Int (3.5% Min Pymt, 3.75% Fee)</option>
@@ -127,6 +108,7 @@
                         <option value="0.016666" data-fee="0.1875">Plan 4115: 60 Mos 0% Equal Pymts (18.75% Fee)</option>
                     </optgroup>
 
+                    <!-- ========== SERVICE FINANCE ========== -->
                     <optgroup label="SERVICE FINANCE: Deferred Int / Min Pymts">
                         <option value="0.01" data-fee="0.0375">Plan 1006: 6 Mos Def. Int w/ Min Pymt (3.75% Fee)</option>
                         <option value="0.01" data-fee="0.0500">Plan 1012: 12 Mos Def. Int w/ Min Pymt (5.00% Fee)</option>
@@ -134,7 +116,7 @@
                         <option value="0.01" data-fee="0.0775">Plan 1024: 24 Mos Def. Int w/ Min Pymt (7.75% Fee)</option>
                     </optgroup>
                     
-                    <optgroup label="SERVICE FINANCE: Same As Cash (No Pymts)">
+                    <optgroup label="SERVICE FINANCE: Same As Cash (No Pymts During Promo)">
                         <option value="0" data-fee="0.0375">Plan 2003: 3 Mos SAC (3.75% Fee)</option>
                         <option value="0" data-fee="0.0400">Plan 2006: 6 Mos SAC (4.00% Fee)</option>
                         <option value="0" data-fee="0.0550">Plan 2012: 12 Mos SAC (5.50% Fee)</option>
@@ -166,11 +148,9 @@
                         <option value="0.0165" data-fee="0.0490">Plan 4165: 85 Mos @ 9.99% (1.65% PF, 4.90% Fee)</option>
                         <option value="0.0158" data-fee="0.0350">Plan 4158: 90 Mos @ 9.99% (1.58% PF, 3.50% Fee)</option>
                         <option value="0.0150" data-fee="0.0550">Plan 4150: 97 Mos @ 9.99% (1.50% PF, 5.50% Fee)</option>
-                        <option value="0.0132" data-fee="0.0000">Plan 4132: 120 Mos @ 9.99% (1.32% PF, 0% Fee)</option>
                         <option value="0.0119" data-fee="0.0200">Plan 4119: 144 Mos @ 9.99% (1.19% PF, 2.00% Fee)</option>
                         <option value="0.0107" data-fee="0.0200">Plan 4107: 180 Mos @ 9.99% (1.07% PF, 2.00% Fee)</option>
                         <option value="0.0176" data-fee="0.0200">Plan 4011: 84 Mos @ 11.99% (1.76% PF, 2.00% Fee)</option>
-                        <option value="0.0181" data-fee="0.0000">Plan 4012: 84 Mos @ 12.99% (1.81% PF, 0% Fee)</option>
                     </optgroup>
 
                     <optgroup label="SERVICE FINANCE: Hybrid Loans (Deferred Pymts)">
@@ -183,13 +163,11 @@
                     </optgroup>
                     
                     <optgroup label="SERVICE FINANCE: Buy Deeper Loan Options">
-                        <option value="0.01" data-fee="0.0000">Buy Deeper: 6 Month WPDI-580 FICO @ 11.95% (Standard Fee)</option>
                         <option value="0.0138" data-fee="0.1200">Buy Deeper: 120 Mos @ 10.99% (1.38% PF, 12.00% Fee)</option>
                         <option value="0.0171" data-fee="0.1400">Buy Deeper: 84 Mos @ 10.99% (1.71% PF, 14.00% Fee)</option>
                     </optgroup>
 
-                    <optgroup label="FOUNDATION FINANCE: Revolving">
-                        <option value="0.0200" data-fee="0.0000">Standard Rate: 17.99% (2.00% PF, Free)</option>
+                    <optgroup label="FOUNDATION FINANCE: Revolving (Buy-downs)">
                         <option value="0.0150" data-fee="0.0250">Buy-down 10.9-13.5% (1.50% PF, Varies - e.g. 2.5%)</option>
                         <option value="0.0125" data-fee="0.0500">Buy-down 9.9% (1.25% PF, Varies - e.g. 5.0%)</option>
                     </optgroup>
@@ -208,7 +186,7 @@
             <label style="margin-top: 15px;">Required Deposit (%):</label>
             <select id="downPaymentPercent" onchange="calculate()">
                 <option value="0.10" selected>10% (Standard)</option>
-                <option value="0.25">25% (Helix Custom Curve / Standard)</option>
+                <option value="0.25">25% (Helix / Outdoor Custom Curved / Standard)</option>
                 <option value="0.00">0% (No Deposit - CSLs Require Approval)</option>
             </select>
             
@@ -301,23 +279,24 @@
         <select class="lift-category" onchange="updateCategory(this); calculate();">
             <option value="none">-- Select Category --</option>
             <option value="straight">Straight Indoor Lifts</option>
-            <option value="helix">Custom Curved Lifts (Helix)</option>
+            <option value="helix">Custom Curved Lifts (Helix / CSL)</option>
             <option value="uplift">Curved Lifts (Uplift)</option>
-            <option value="outdoor">Outdoor Comfort Lifts</option>
+            <option value="outdoor">Outdoor Comfort Lifts (Straight)</option>
+            <option value="outdoor-curved">Outdoor Custom Curved + Weatherization</option>
         </select>
 
         <div class="cat-straight category-group hidden">
             <label>Select Base Lift:</label>
             <select class="base-lift" onchange="calculate()">
                 <option value="0">-- Select --</option>
-                <option value="7697">Comfort Leaf Lift 350 lbs - $7,697</option>
-                <option value="10523">Comfort Leaf Lift w/ Folding Rail 350 lbs - $10,523</option>
-                <option value="14984">SL600HD Bariatric 600 lbs (No Folding) - $14,984</option>
+                <option value="7897">Comfort Leaf Lift 350 lbs - $7,897</option>
+                <option value="10723">Comfort Leaf Lift w/ Folding Rail 350 lbs - $10,723</option>
+                <option value="15184">SL600HD Bariatric 600 lbs (No Folding) - $15,184</option>
             </select>
             
             <label>Rail Add-ons:</label>
             <select class="straight-rail" onchange="calculate()">
-                <option value="0">Included (Up to 16')</option>
+                <option value="0">Included (Up to 15')</option>
                 <option value="511">3' railing add-on - $511</option>
                 <option value="850">5' railing add-on - $850</option>
                 <option value="1358">8' railing add-on - $1,358</option>
@@ -327,11 +306,11 @@
             <div class="qty-group"><label>Chrome 16" or 24" Grab Bars ($350 ea)</label><input type="number" class="grab-bar-qty" value="0" min="0" oninput="calculate()"></div>
             <div class="qty-group"><label>Grab Bar Finish Upgrade ($124 ea)</label><input type="number" class="finish-upgrade-qty" value="0" min="0" oninput="calculate()"></div>
             <div class="checkbox-group"><label>Interior Outlet ($396)</label><input type="checkbox" class="addon-cb" value="396" onchange="calculate()"></div>
-            <div class="checkbox-group"><label>Low Voltage 8' Cord Add-on ($175)</label><input type="checkbox" class="addon-cb" value="175" onchange="calculate()"></div>
+            <div class="checkbox-group"><label>Low Voltage 8' Cord Add-on ($195)</label><input type="checkbox" class="addon-cb" value="195" onchange="calculate()"></div>
         </div>
 
         <div class="cat-helix category-group hidden">
-            <div class="warning">⚠️ Helix Lifts typically require a 25% minimum deposit (0% requires approval).</div>
+            <div class="warning">⚠️ Helix / CSL require 25% minimum deposit. 350 lbs max. Parks extra if needed.</div>
             <label>Select Base Lift:</label>
             <select class="base-lift" onchange="calculate()">
                 <option value="0">-- Select --</option>
@@ -348,11 +327,11 @@
             <div class="qty-group"><label>Custom Park 90° or 180° ($6,250 ea)</label><input type="number" class="helix-park-qty" value="0" min="0" oninput="calculate()"></div>
             <div class="checkbox-group"><label>Add-on Charging Station for Mid Landing ($1,450)</label><input type="checkbox" class="addon-cb" value="1450" onchange="calculate()"></div>
             <div class="checkbox-group"><label>Interior Outlet ($396)</label><input type="checkbox" class="addon-cb" value="396" onchange="calculate()"></div>
-            <div class="checkbox-group"><label>Low Voltage 8' Cord Add-on ($175)</label><input type="checkbox" class="addon-cb" value="175" onchange="calculate()"></div>
+            <div class="checkbox-group"><label>Low Voltage 8' Cord Add-on ($195)</label><input type="checkbox" class="addon-cb" value="195" onchange="calculate()"></div>
         </div>
 
         <div class="cat-uplift category-group hidden">
-            <div class="warning">⚠️ Uplift maximum weight capacity is 250 lbs.</div>
+            <div class="warning">⚠️ Uplift maximum weight capacity is 250 lbs. $1,000 minimum deposit applies.</div>
             <label>Select Base Lift:</label>
             <select class="base-lift" onchange="calculate()">
                 <option value="0">-- Select --</option>
@@ -367,7 +346,7 @@
             <div class="checkbox-group"><label>Uplift Folding Rail Add-on ($3,350)</label><input type="checkbox" class="addon-cb" value="3350" onchange="calculate()"></div>
             <div class="checkbox-group"><label>Add-on Charging Station for Mid Landing ($1,450)</label><input type="checkbox" class="addon-cb" value="1450" onchange="calculate()"></div>
             <div class="checkbox-group"><label>Interior Outlet ($396)</label><input type="checkbox" class="addon-cb" value="396" onchange="calculate()"></div>
-            <div class="checkbox-group"><label>Low Voltage 8' Cord Add-on ($175)</label><input type="checkbox" class="addon-cb" value="175" onchange="calculate()"></div>
+            <div class="checkbox-group"><label>Low Voltage 8' Cord Add-on ($195)</label><input type="checkbox" class="addon-cb" value="195" onchange="calculate()"></div>
         </div>
 
         <div class="cat-outdoor category-group hidden">
@@ -384,29 +363,47 @@
             <div class="checkbox-group"><label>Add Outdoor Outlet ($625)</label><input type="checkbox" class="addon-cb" value="625" onchange="calculate()"></div>
         </div>
 
+        <!-- NEW: Outdoor Custom Curved + Weatherization -->
+        <div class="cat-outdoor-curved category-group hidden">
+            <div class="warning">⚠️ Outdoor Custom Curved requires 25% deposit + $15,000 Weatherization Package. 350 lbs max. Uses CSL guidelines.</div>
+            <label>Select Base Lift (same as Helix / CSL):</label>
+            <select class="base-lift" onchange="calculate()">
+                <option value="0">-- Select --</option>
+                <option value="29769">CSL500 Helix (All turns, up to 24') - $29,769</option>
+                <option value="21698">CSL580-18 Helix (18', 1x180° turn) - $21,698</option>
+                <option value="24281">CSL580-24 Helix (24', 1x180° turn) - $24,281</option>
+                <option value="20982">CSL590-18 Helix (18', 1x90° turn) - $20,982</option>
+                <option value="23565">CSL590-24 Helix (24', 1x90° turn) - $23,565</option>
+                <option value="34710">CSL-570 Sweeping Curve (up to 24') - $34,710</option>
+            </select>
+
+            <label>Required Outdoor Package:</label>
+            <div class="checkbox-group">
+                <label><strong>Outdoor Weatherization Package ($15,000) — Required</strong></label>
+                <input type="checkbox" class="addon-cb weather-pkg" value="15000" checked onchange="calculate()">
+            </div>
+            <div class="checkbox-group"><label>Outdoor Outlet ($625)</label><input type="checkbox" class="addon-cb" value="625" onchange="calculate()"></div>
+
+            <label>Hardware Add-ons (same as Helix):</label>
+            <div class="qty-group"><label>Linear Ft Rail Add-on above 24' ($454/ft)</label><input type="number" class="helix-rail-ft" value="0" min="0" oninput="calculate()"></div>
+            <div class="qty-group"><label>Custom Park 90° or 180° ($6,250 ea)</label><input type="number" class="helix-park-qty" value="0" min="0" oninput="calculate()"></div>
+            <div class="checkbox-group"><label>Add-on Charging Station for Mid Landing ($1,450)</label><input type="checkbox" class="addon-cb" value="1450" onchange="calculate()"></div>
+        </div>
+
+        <!-- Existing Lift Removal - now a dropdown per price sheet -->
         <div class="universal-addons category-group hidden" style="margin-top: 20px; border-top: 2px solid #ccc; padding-top: 15px;">
-            <div class="checkbox-group"><label><strong>Remove Existing Lift & Dispose ($389)</strong></label><input type="checkbox" class="universal-removal" value="389" onchange="calculate()"></div>
+            <label>Remove Existing Lift & Dispose:</label>
+            <select class="removal-type remove-select" onchange="calculate()">
+                <option value="0">No removal</option>
+                <option value="409">Straight / Outdoor Comfort — $409</option>
+                <option value="818">Custom Curved (Helix / Uplift / Outdoor Curved) — $818</option>
+            </select>
         </div>
     </div>
 </template>
 
 <script>
     let liftCounter = 0;
-
-    // LOGIN LOGIC
-    function checkLogin() {
-        const user = document.getElementById('usernameInput').value;
-        const pass = document.getElementById('passwordInput').value;
-        const errorMsg = document.getElementById('loginError');
-        
-        if (user === 'LHSSREP' && pass === 'Leafhome2026!') {
-            document.getElementById('loginScreen').style.display = 'none';
-            document.getElementById('mainApp').style.display = 'block';
-            if (liftCounter === 0) addLift(); 
-        } else {
-            errorMsg.style.display = 'block';
-        }
-    }
 
     // TOGGLE PAYMENT METHOD 
     function togglePaymentMethod() {
@@ -467,12 +464,20 @@
         
         block.querySelectorAll('.category-group').forEach(el => el.classList.add('hidden'));
         
-        block.querySelectorAll('.base-lift, .straight-rail').forEach(el => el.value = "0");
+        // Reset all inputs
+        block.querySelectorAll('.base-lift, .straight-rail, .removal-type').forEach(el => el.value = "0");
         block.querySelectorAll('input[type="number"]').forEach(el => el.value = "0");
-        block.querySelectorAll('input[type="checkbox"]').forEach(el => el.checked = false);
+        block.querySelectorAll('input[type="checkbox"]').forEach(el => {
+            el.checked = false;
+            // Re-check the weather package if this is outdoor-curved (it is required)
+            if (el.classList.contains('weather-pkg') && cat === 'outdoor-curved') {
+                el.checked = true;
+            }
+        });
         
         if (cat !== 'none') {
-            block.querySelector('.cat-' + cat).classList.remove('hidden');
+            const target = block.querySelector('.cat-' + cat);
+            if (target) target.classList.remove('hidden');
             block.querySelector('.universal-addons').classList.remove('hidden');
         }
     }
@@ -493,7 +498,7 @@
         let grandRetailBase = 0;
         let grandFinalBase = 0;
         
-        let hasHelix = false;
+        let hasHelixOrOutdoorCurved = false;
         let hasUplift = false;
         
         let liftsData = [];
@@ -511,22 +516,30 @@
 
             let liftRetailBase = 0;
             const activeContainer = block.querySelector('.cat-' + cat);
+            if (!activeContainer) return;
 
+            // Base lift
             liftRetailBase += parseFloat(activeContainer.querySelector('.base-lift').value) || 0;
             
+            // Standard add-on checkboxes
             activeContainer.querySelectorAll('.addon-cb:checked').forEach(cb => {
                 liftRetailBase += parseFloat(cb.value);
             });
             
-            if (block.querySelector('.universal-removal').checked) liftRetailBase += 389;
+            // Existing lift removal (dropdown)
+            const removalSelect = block.querySelector('.removal-type');
+            if (removalSelect) {
+                liftRetailBase += parseFloat(removalSelect.value) || 0;
+            }
 
+            // Category-specific qty add-ons
             if (cat === 'straight') {
                 liftRetailBase += parseFloat(activeContainer.querySelector('.straight-rail').value) || 0;
                 liftRetailBase += (parseFloat(activeContainer.querySelector('.grab-bar-qty').value) || 0) * 350;
                 liftRetailBase += (parseFloat(activeContainer.querySelector('.finish-upgrade-qty').value) || 0) * 124;
             } 
-            else if (cat === 'helix') {
-                hasHelix = true;
+            else if (cat === 'helix' || cat === 'outdoor-curved') {
+                hasHelixOrOutdoorCurved = true;
                 liftRetailBase += (parseFloat(activeContainer.querySelector('.helix-rail-ft').value) || 0) * 454;
                 liftRetailBase += (parseFloat(activeContainer.querySelector('.helix-park-qty').value) || 0) * 6250;
             }
@@ -558,12 +571,13 @@
         const globalAdminFee = grandRetailBase > 0 ? 500 : 0;
         
         const dpSelect = document.getElementById('downPaymentPercent');
-        if (hasHelix && !dpSelect.dataset.helixBumped) {
+        // Auto-bump deposit to 25% when Helix or Outdoor Custom Curved is present
+        if (hasHelixOrOutdoorCurved && !dpSelect.dataset.helixBumped) {
             if (dpSelect.value === "0.10") {
                 dpSelect.value = "0.25";
             }
             dpSelect.dataset.helixBumped = "true";
-        } else if (!hasHelix) {
+        } else if (!hasHelixOrOutdoorCurved) {
             dpSelect.dataset.helixBumped = "";
         }
 
@@ -571,17 +585,18 @@
         let retailSubtotal = grandRetailBase > 0 ? grandRetailBase + globalAdminFee : 0;
         let discountSubtotal = grandFinalBase > 0 ? grandFinalBase + globalAdminFee : 0;
 
-        // --- PAYMENT METHOD FEES (Gross-Up Method to apply to Total Price) ---
+        // --- PAYMENT METHOD FEES (Gross-Up Method) ---
         let paymentMethod = document.getElementById('paymentMethod').value;
         let isFinance = (paymentMethod === 'finance');
         let feeRate = 0;
         let pfRate = 0;
+        let selectedOption = null;
 
         if (paymentMethod === 'cc') feeRate = 0.03;
         else if (paymentMethod === 'amex') feeRate = 0.05;
         else if (isFinance) {
             let financeSelect = document.getElementById('financePlan');
-            let selectedOption = financeSelect.options[financeSelect.selectedIndex];
+            selectedOption = financeSelect.options[financeSelect.selectedIndex];
             pfRate = parseFloat(selectedOption.value) || 0;
             feeRate = parseFloat(selectedOption.getAttribute('data-fee')) || 0;
         }
@@ -591,7 +606,7 @@
         
         // Apply Gross-up to Today's Discounted Offer
         let todaysAbsoluteTotal = discountSubtotal > 0 && feeRate < 1 ? (discountSubtotal / (1 - feeRate)) : discountSubtotal;
-        let todaysFeeAmount = todaysAbsoluteTotal - discountSubtotal; // The actual dollar amount added to cover the bank/card fee
+        let todaysFeeAmount = todaysAbsoluteTotal - discountSubtotal;
 
         // --- DEPOSITS ---
         let dpPercent = parseFloat(dpSelect.value) || 0;
@@ -672,7 +687,6 @@
         document.getElementById('displayDiscountPercent').innerText = grandRetailBase > 0 ? parseFloat(effectiveDiscountPercent.toFixed(1)) + "%" : "0%";
         document.getElementById('displayDiscountAmount').innerText = grandRetailBase > 0 ? "-" + formatMoney(totalDiscountAmount) : "-$0.00";
         
-        // Unified UI row handles CC, Amex, AND Finance fee additions
         const feeRow = document.getElementById('processingFeeRow');
         if (feeRate > 0 && grandRetailBase > 0) {
             feeRow.style.display = 'flex';
@@ -700,7 +714,7 @@
             if (pfRate > 0) {
                 document.getElementById('displayRetailMonthly').innerText = formatMoney(fluffedMonthlyRetail) + " /mo";
                 document.getElementById('displayTodayMonthly').innerText = formatMoney(todaysMonthly) + " /mo";
-            } else if (pfRate === 0 && selectedOption.innerText.includes("SAC")) {
+            } else if (pfRate === 0 && selectedOption && selectedOption.innerText.includes("SAC")) {
                 document.getElementById('displayRetailMonthly').innerText = "$0.00 /mo (During Promo)";
                 document.getElementById('displayTodayMonthly').innerText = "$0.00 /mo (During Promo)";
             } else {
@@ -713,6 +727,11 @@
             todayMonthlyRow.style.display = 'none';
         }
     }
+
+    // Initialize with one lift on load
+    document.addEventListener('DOMContentLoaded', function() {
+        addLift();
+    });
 </script>
 
 </body>
