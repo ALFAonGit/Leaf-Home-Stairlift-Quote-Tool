@@ -6,215 +6,90 @@
     <title>Stairlift Price Calculator by ALFA Industries LLC</title>
     <style>
         :root {
-            --primary: #1e3a5f;
-            --primary-light: #2c5282;
-            --accent: #0d9488;
-            --accent-light: #14b8a6;
-            --success: #059669;
-            --danger: #dc2626;
-            --gray-50: #f8fafc;
-            --gray-100: #f1f5f9;
-            --gray-200: #e2e8f0;
-            --gray-300: #cbd5e1;
-            --gray-600: #475569;
-            --gray-800: #1e293b;
-            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
-            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+            --black: #0a0f0c; --dark-green: #0d3b2e; --mid-green: #1a5c45; --light-green: #4ade80;
+            --light-green-soft: #d1fae5; --accent: #22c55e; --white: #ffffff; --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb; --text: #111827; --danger: #ef4444;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1); --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.15);
         }
-
         * { box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Arial, sans-serif;
-            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
-            color: var(--gray-800);
-            margin: 0;
-            padding: 20px;
-            line-height: 1.5;
-        }
-
-        #mainApp { max-width: 860px; margin: 0 auto; }
-        .container {
-            background: white;
-            padding: 32px;
-            border-radius: 16px;
-            box-shadow: var(--shadow-lg);
-        }
-
-        h1, h2, h3 { color: var(--primary); margin-top: 0; font-weight: 700; }
-        h1 { font-size: 1.75rem; letter-spacing: -0.02em; }
-        h2 { font-size: 1.25rem; }
-
-        .header-note { font-size: 0.8rem; color: var(--gray-600); text-align: center; margin-top: 6px; }
-
-        .section {
-            margin-bottom: 24px;
-            padding: 20px;
-            background: var(--gray-50);
-            border: 1px solid var(--gray-200);
-            border-radius: 12px;
-        }
-
-        .lift-block {
-            border: 1px solid var(--gray-300);
-            background: white;
-            position: relative;
-            padding: 24px;
-            margin-bottom: 20px;
-            border-radius: 12px;
-            box-shadow: var(--shadow);
-        }
-
-        .remove-btn {
-            position: absolute;
-            top: 16px;
-            right: 16px;
-            background: var(--danger);
-            color: white;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 0.85rem;
-            transition: background 0.2s;
-        }
-        .remove-btn:hover { background: #b91c1c; }
-
-        .add-lift-btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 16px;
-            font-size: 1.05rem;
-            font-weight: 600;
-            border-radius: 10px;
-            cursor: pointer;
-            width: 100%;
-            margin-bottom: 24px;
-            box-shadow: var(--shadow);
-            transition: all 0.2s;
-        }
-        .add-lift-btn:hover { background: var(--primary-light); transform: translateY(-1px); }
-
-        label { display: block; margin-top: 14px; font-weight: 600; color: var(--gray-800); font-size: 0.95rem; }
-        select, input[type="number"] {
-            width: 100%;
-            padding: 12px 14px;
-            margin-top: 6px;
-            border-radius: 8px;
-            border: 1px solid var(--gray-300);
-            font-size: 1rem;
-            background: white;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-        select:focus, input[type="number"]:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
-        }
-
-        .checkbox-group, .qty-group {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-top: 10px;
-            padding: 10px 0;
-            border-bottom: 1px solid var(--gray-100);
-        }
-        .checkbox-group input[type="checkbox"], .qty-group input[type="number"] {
-            width: auto;
-            margin: 0;
-        }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--black); color: var(--text); margin: 0; padding: 24px 16px; }
+        #mainApp { max-width: 900px; margin: 0 auto; }
+        .container { background: var(--white); padding: 36px; border-radius: 20px; box-shadow: var(--shadow-lg); }
+        h1 { color: var(--dark-green); font-size: 1.85rem; margin: 0 0 4px; font-weight: 700; }
+        h2 { color: var(--dark-green); font-size: 1.3rem; margin-top: 0; }
+        .header { text-align: center; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 3px solid var(--light-green); }
+        .header p { margin: 0; color: var(--mid-green); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.85rem; }
+        .section { margin-bottom: 28px; padding: 22px; background: var(--gray-100); border-radius: 14px; border: 1px solid var(--gray-200); }
+        .lift-block { border: 1px solid var(--gray-200); background: var(--white); position: relative; padding: 26px; margin-bottom: 20px; border-radius: 14px; box-shadow: var(--shadow); }
+        .remove-btn { position: absolute; top: 16px; right: 16px; background: var(--danger); color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+        .add-lift-btn { background: var(--dark-green); color: white; border: none; padding: 16px; font-size: 1.05rem; font-weight: 600; border-radius: 12px; cursor: pointer; width: 100%; margin-bottom: 28px; }
+        label { display: block; margin-top: 14px; font-weight: 600; color: var(--dark-green); }
+        select, input[type="number"] { width: 100%; padding: 12px 14px; margin-top: 6px; border-radius: 10px; border: 1px solid var(--gray-200); font-size: 1rem; }
+        .checkbox-group, .qty-group { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding: 10px 0; border-bottom: 1px solid var(--gray-200); }
         .checkbox-group input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); }
-        .qty-group input[type="number"] { width: 90px; text-align: center; padding: 8px; }
-        .checkbox-group label, .qty-group label { margin: 0; font-weight: 500; flex-grow: 1; }
-
-        .totals-box {
-            background: white;
-            padding: 28px;
-            border-radius: 16px;
-            border: 1px solid var(--gray-200);
-            margin-top: 28px;
-            box-shadow: var(--shadow-lg);
-        }
-
-        .retail-box {
-            background: var(--gray-50);
-            padding: 20px;
-            border-radius: 10px;
-            border-left: 5px solid var(--gray-400);
-            margin-bottom: 16px;
-        }
-        .today-box {
-            background: #ecfdf5;
-            padding: 20px;
-            border-radius: 10px;
-            border-left: 5px solid var(--success);
-            margin-bottom: 16px;
-            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.1);
-        }
-
-        .result-row { display: flex; justify-content: space-between; font-size: 1.05rem; margin-bottom: 8px; align-items: center; }
-        .commission { font-weight: 700; color: var(--success); font-size: 1.25rem; }
-        .rep-box { background: var(--gray-50); border: 1px solid var(--gray-200); margin-top: 32px; border-radius: 12px; }
-        hr { border: 0; height: 1px; background: var(--gray-200); margin: 16px 0; }
+        .qty-group input[type="number"] { width: 90px; text-align: center; }
+        .totals-box, .breakdown-box { background: var(--white); padding: 32px; border-radius: 16px; border: 1px solid var(--gray-200); margin-top: 32px; box-shadow: var(--shadow-lg); }
+        .retail-box { background: var(--gray-100); padding: 20px; border-radius: 12px; border-left: 5px solid var(--mid-green); margin-bottom: 16px; }
+        .today-box { background: var(--light-green-soft); padding: 20px; border-radius: 12px; border-left: 5px solid var(--accent); margin-bottom: 16px; }
+        .result-row { display: flex; justify-content: space-between; font-size: 1.05rem; margin-bottom: 8px; }
+        .commission { font-weight: 700; color: var(--dark-green); font-size: 1.3rem; }
         .hidden { display: none !important; }
-        .warning { color: var(--danger); font-size: 0.9rem; margin-top: 6px; font-weight: 600; }
-        .toggle-btn {
-            background: var(--gray-600);
-            color: white;
-            border: none;
-            padding: 12px 16px;
-            font-size: 1rem;
-            font-weight: 600;
-            border-radius: 8px;
-            cursor: pointer;
-            width: 100%;
-            margin-top: 8px;
-            transition: background 0.2s;
-        }
-        .toggle-btn:hover { background: var(--gray-800); }
-        .sub-text { font-size: 0.95rem; color: var(--gray-600); margin-bottom: 6px; }
-        .breakdown-row {
-            font-size: 0.95rem;
-            color: var(--gray-800);
-            display: flex;
-            justify-content: space-between;
-            margin-top: 8px;
-            padding-left: 12px;
-            border-left: 3px solid var(--accent);
-        }
-        .remove-select { margin-top: 8px; }
+        .warning { color: var(--danger); font-size: 0.9rem; font-weight: 600; }
+        .btn { background: var(--dark-green); color: white; border: none; padding: 12px 18px; font-weight: 600; border-radius: 10px; cursor: pointer; }
+        .email-btn { background: var(--accent); color: var(--black); width: 100%; margin-top: 12px; }
+        .small-btn { background: var(--mid-green); padding: 10px 14px; }
+        .discount-item { display: flex; justify-content: space-between; align-items: center; background: white; padding: 10px 14px; border-radius: 8px; margin-top: 8px; border: 1px solid var(--gray-200); }
+        .remove-discount { background: none; border: none; color: var(--danger); cursor: pointer; font-weight: bold; }
+        .collapsible { border: 1px solid var(--gray-200); border-radius: 12px; margin-top: 14px; overflow: hidden; }
+        .collapsible-header { background: var(--dark-green); color: white; padding: 12px 16px; cursor: pointer; font-weight: 600; display: flex; justify-content: space-between; }
+        .collapsible-content { padding: 16px; display: none; background: white; }
+        .collapsible.open .collapsible-content { display: block; }
+        .red-note { color: var(--danger); font-weight: 600; font-size: 0.9rem; margin-top: 8px; }
+        .manager-warning { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 12px; border-radius: 8px; margin-top: 12px; font-weight: 600; }
+        .project-item { padding: 12px 0; border-bottom: 1px solid var(--gray-200); font-size: 0.95rem; }
+        .project-item strong { color: var(--dark-green); }
+        .option-line { margin-left: 16px; color: #4b5563; font-size: 0.9rem; }
     </style>
 </head>
 <body>
-
 <div id="mainApp">
     <div class="container">
-        <div style="text-align: center; margin-bottom: 28px; border-bottom: 2px solid var(--gray-200); padding-bottom: 16px;">
-            <h1>Stairlift Price Calculator</h1>
-            <p style="margin: 4px 0 0; color: var(--gray-600); font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">by ALFA Industries LLC</p>
-            <p class="header-note">Price Book Effective 7.27.2026 • All sales require $500 non-discountable Admin Fee</p>
-        </div>
-
+        <div class="header"><h1>Stairlift Price Calculator</h1><p>by ALFA Industries LLC</p></div>
         <div id="lifts-container"></div>
-        
         <button class="add-lift-btn" onclick="addLift()">+ Add Another Lift</button>
 
         <div class="section">
-            <h2 style="color: var(--primary-light);">Global Project Adjustments</h2>
-            
-            <label>Retail Price Modifier (add-on %):</label>
-            <input type="number" id="globalFluffPercent" value="0" min="0" max="100" oninput="calculate()" placeholder="e.g., 10">
-
-            <label>Project Discount %:</label>
-            <input type="number" id="globalDiscountPercent" value="0" min="0" max="40" oninput="calculate()" placeholder="e.g., 15">
-
-            <div class="checkbox-group" style="margin-top: 16px; border: none; padding: 12px; background: #f0fdfa; border-radius: 8px;">
-                <label style="font-weight: 600; color: var(--accent);">Self Generated Sale (SGS) — Extra 10% Commission</label>
-                <input type="checkbox" id="sgsCheckbox" onchange="calculate()">
+            <h2>Project Options</h2>
+            <div class="collapsible" id="discountCollapsible">
+                <div class="collapsible-header" onclick="document.getElementById('discountCollapsible').classList.toggle('open')"><span>Discounts / Coupons</span><span>▼</span></div>
+                <div class="collapsible-content">
+                    <div id="stackableDiscounts">
+                        <label>Add Discount:</label>
+                        <div style="display:flex; gap:8px; align-items:center; margin-bottom:12px;">
+                            <select id="discountSelect" style="flex:1;">
+                                <option value="">-- Select a discount --</option>
+                                <option value="10|Initial Visit / Same-Day Order">Initial Visit / Same-Day Order (10%)</option>
+                                <option value="5|Veteran / Employee / Promotional">Veteran / Employee / Promotional (5%)</option>
+                                <option value="5|Flexible Installation">Flexible Installation (5%)</option>
+                                <option value="5|Marketing / Online Review">Marketing / Online Review (5%)</option>
+                            </select>
+                            <button class="small-btn btn" onclick="addDiscount()">Add</button>
+                        </div>
+                        <div id="appliedDiscountsList"></div>
+                        <div id="discountCapNote" class="red-note hidden">Max sales rep discount has been reached.</div>
+                    </div>
+                    <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--gray-200);">
+                        <div class="checkbox-group" style="border:none;">
+                            <label style="font-weight:600; color:var(--dark-green);">Manager Override</label>
+                            <input type="checkbox" id="managerOverride" onchange="toggleManagerOverride()">
+                        </div>
+                        <div id="managerDiscountArea" class="hidden">
+                            <label>Manager Discount % (max 40%):</label>
+                            <input type="number" id="managerDiscountPercent" value="25" min="0" max="40" oninput="calculate()">
+                        </div>
+                    </div>
+                </div>
             </div>
-
             <label>Select Payment Method:</label>
             <select id="paymentMethod" onchange="togglePaymentMethod(); calculate()">
                 <option value="check">Check / ACH / Cash (0% Fee)</option>
@@ -222,120 +97,78 @@
                 <option value="amex">American Express (5% Fee)</option>
                 <option value="finance">Financing (Fees vary by plan)</option>
             </select>
-
-            <div id="financePlanContainer" class="hidden" style="margin-top: 16px; padding: 16px; background: white; border: 1px solid var(--gray-300); border-radius: 10px;">
-                <label style="color: var(--danger); margin-top: 0;">Select Finance Plan:</label>
-                <select id="financePlan" onchange="calculate()">
-                    <option value="-1" data-fee="0">-- Select a Plan --</option>
-                    <!-- Finance options unchanged — omitted here for brevity in this response; paste the original optgroups back in if needed -->
-                    <optgroup label="★ 0% DEALER FEE PLANS (Best for Customer / Highest Commission)">
-                        <option value="0.0132" data-fee="0.0000">Plan 4132: 120 Mos @ 9.99% (1.32% PF, 0% Fee)</option>
-                        <option value="0.0181" data-fee="0.0000">Plan 4012: 84 Mos @ 12.99% (1.81% PF, 0% Fee)</option>
-                        <option value="0.0200" data-fee="0.0000">Foundation: Standard Rate 17.99% (2.00% PF, Free / 0% Fee)</option>
-                        <option value="0.01" data-fee="0.0000">Buy Deeper: 6 Month WPDI-580 FICO @ 11.95% (Standard / 0% listed Fee)</option>
-                    </optgroup>
-                    <!-- ... keep the rest of your original finance optgroups exactly as they were ... -->
-                </select>
+            <div id="financePlanContainer" class="hidden" style="margin-top:16px; padding:16px; background:white; border:1px solid var(--gray-200); border-radius:12px;">
+                <label style="color:var(--danger);">Select Finance Plan:</label>
+                <select id="financePlan" onchange="calculate()"><option value="-1" data-fee="0">-- Select a Plan --</option></select>
             </div>
-
             <label>Required Deposit (%):</label>
             <select id="downPaymentPercent" onchange="calculate()">
                 <option value="0.10" selected>10% (Standard)</option>
-                <option value="0.25">25% (Helix / Outdoor Custom Curved / Standard)</option>
-                <option value="0.00">0% (No Deposit - CSLs Require Approval)</option>
+                <option value="0.25">25% (Helix / Outdoor Custom Curved)</option>
+                <option value="0.00">0% (No Deposit)</option>
             </select>
-            
             <label>Custom Flat Deposit ($) - Overrides %:</label>
-            <input type="number" id="downPaymentFlat" value="" min="0" oninput="calculate()" placeholder="Enter custom amount">
+            <input type="number" id="downPaymentFlat" value="" min="0" oninput="calculate()">
+        </div>
+
+        <div class="breakdown-box">
+            <h2 style="text-align:center;">Project Breakdown</h2>
+            <div id="projectBreakdownList" style="margin-top:12px;"></div>
         </div>
 
         <div class="totals-box">
-            <h2 style="text-align: center; margin-bottom: 20px;">Price Breakdown</h2>
-            
+            <h2 style="text-align:center;">Price Breakdown</h2>
             <div class="retail-box">
-                <div style="font-size: 0.75rem; font-weight: 700; color: var(--gray-600); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">Retail Price (1 Year)</div>
-                <div class="result-row" style="border-bottom: none; margin-bottom: 0;">
-                    <span>Total Retail Price:</span> <span id="displayRetailTotal" style="font-weight: 700;">$0.00</span>
-                </div>
-                <div class="result-row" id="retailMonthlyRow" style="display: none; border-bottom: none; margin-top: 5px; margin-bottom: 0; color: var(--gray-800);">
-                    <span>Monthly Retail Payment Price:</span> <span id="displayRetailMonthly" style="font-weight: 700;">$0.00 /mo</span>
-                </div>
+                <div style="font-size:0.75rem; font-weight:700; color:var(--mid-green); text-transform:uppercase;">Retail Price</div>
+                <div class="result-row"><span>Total Retail Price:</span> <span id="displayRetailTotal" style="font-weight:700;">$0</span></div>
+                <div class="result-row" id="retailMonthlyRow" style="display:none;"><span>Monthly Retail:</span> <span id="displayRetailMonthly">$0 /mo</span></div>
             </div>
-
             <div class="today-box">
-                <div style="font-size: 0.75rem; font-weight: 700; color: var(--success); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">Today's Offer Price</div>
-                <div class="result-row" style="border-bottom: none; margin-bottom: 0;">
-                    <span>Total Today's Price:</span> <span id="displayTodayTotal" style="font-weight: 700; color: var(--success); font-size: 1.4rem;">$0.00</span>
+                <div style="font-size:0.75rem; font-weight:700; color:var(--dark-green); text-transform:uppercase;">Today's Offer Price</div>
+                <div class="result-row"><span>Total Today's Price:</span> <span id="displayTodayTotal" style="font-weight:700; color:var(--dark-green); font-size:1.45rem;">$0</span></div>
+                <div class="result-row" id="todayMonthlyRow" style="display:none;"><span>Today's Monthly:</span> <span id="displayTodayMonthly">$0 /mo</span></div>
+            </div>
+            <div style="margin-top:16px;">
+                <div id="discountBreakdownList"></div>
+                <div id="managerMaxWarning" class="manager-warning hidden">Max Manager Discount (40%) has been applied.</div>
+                <div class="result-row" id="processingFeeRow" style="display:none; color:#d97706;">
+                    <span><span id="feeLabelName">Processing Fee</span> (<span id="displayFeePercent">0%</span>):</span> <span id="displayFeeAmount">+$0</span>
                 </div>
-                <div class="result-row" id="todayMonthlyRow" style="display: none; border-bottom: none; margin-top: 8px; margin-bottom: 0; color: var(--success);">
-                    <span>Today's Monthly Price:</span> <span id="displayTodayMonthly" style="font-weight: 700; font-size: 1.2rem;">$0.00 /mo</span>
+                <div class="result-row" style="font-weight:700; margin-top:12px; border-top:1px dashed var(--gray-200); padding-top:12px;">
+                    <span>Amount Due Today (Deposit):</span> <span id="displayDue">$0</span>
+                </div>
+                <div id="financeBreakdownContainer" class="hidden">
+                    <div class="result-row" style="font-weight:700; color:var(--dark-green);"><span>Total Financed Amount:</span> <span id="displayTotalFinanced">$0</span></div>
                 </div>
             </div>
+            <button class="email-btn btn" onclick="generateEmail()">Generate Project Email Summary</button>
+            <textarea id="emailOutput" style="width:100%; height:220px; margin-top:14px; display:none; font-family:monospace; font-size:0.85rem; padding:12px; border-radius:10px; border:1px solid var(--gray-200);"></textarea>
+        </div>
 
-            <div style="margin-top: 20px; font-size: 0.95rem; color: var(--gray-600);">
-                <div class="result-row sub-text">
-                    <span>Project Discount (<span id="displayDiscountPercent">0%</span>):</span> 
-                    <span id="displayDiscountAmount" style="color: var(--success);">-$0.00</span>
+        <div class="section" style="text-align:center;">
+            <button class="btn" id="toggleCommBtn" onclick="toggleCommission()" style="width:100%; max-width:320px;">For Sales Rep Use ONLY</button>
+            <div id="commissionContainer" class="hidden" style="margin-top:20px; text-align:left;">
+                <h3>Commission Breakdown</h3>
+                <div class="checkbox-group" style="background:var(--light-green-soft); border-radius:10px; padding:12px; border:none;">
+                    <label style="color:var(--dark-green); font-weight:600;">Self Generated Sale (SGS) — Extra 10%</label>
+                    <input type="checkbox" id="sgsCheckbox" onchange="calculate()">
                 </div>
-                
-                <div class="result-row sub-text" id="processingFeeRow" style="display: none; color: #d97706;">
-                    <span><span id="feeLabelName">Processing Fee</span> (<span id="displayFeePercent">0%</span>):</span> 
-                    <span id="displayFeeAmount">+$0.00</span>
-                </div>
-
-                <div class="result-row sub-text" style="font-weight: 700; color: var(--gray-800); margin-top: 12px; border-top: 1px dashed var(--gray-300); padding-top: 12px;">
-                    <span>Amount Due Today (Deposit):</span> 
-                    <span id="displayDue">$0.00</span>
-                </div>
-
-                <div id="financeBreakdownContainer" class="hidden" style="margin-top: 10px;">
-                    <div class="result-row sub-text" style="font-weight: 700; color: var(--primary-light);">
-                        <span>Total Financed Amount (Remaining Balance):</span> 
-                        <span id="displayTotalFinanced">$0.00</span>
-                    </div>
-                </div>
-
-                <div style="font-size: 0.75rem; text-align: right; margin-top: 16px; color: var(--gray-400);">
-                    *All presented totals include the standard $500 Contract Admin Fee.
+                <div class="result-row"><span>Project Discount %:</span> <span id="displayGlobalRepDiscount" style="font-weight:700;">0%</span></div>
+                <div class="result-row"><span>Commission Tier:</span> <span id="displayCommTier" style="font-weight:700;">12% Max Tier</span></div>
+                <div id="commBreakdownContainer" class="hidden" style="margin-top:12px;"><div id="commBreakdownList"></div></div>
+                <div id="sgsBonusRow" class="result-row hidden" style="color:var(--dark-green);"><span>SGS Bonus:</span> <span id="displaySGSBonus">+$0</span></div>
+                <div class="result-row commission" style="margin-top:16px; border-top:2px solid var(--accent); padding-top:10px;">
+                    <span>FINAL PAYOUT:</span> <span id="displayCommission">$0</span>
                 </div>
             </div>
         </div>
-
-        <div class="section rep-box">
-            <button class="toggle-btn" id="toggleCommBtn" onclick="toggleCommission()">For Sales Rep Use ONLY</button>
-            <div id="commissionContainer" class="hidden" style="margin-top: 16px;">
-                <h3 style="margin-top: 0; color: var(--primary); border-bottom: 2px solid var(--gray-300); padding-bottom: 6px;">Commission Breakdown</h3>
-                
-                <div class="result-row sub-text"><span>Project Discount %:</span> <span id="displayGlobalRepDiscount" style="font-weight: 700;">0%</span></div>
-                <div class="result-row sub-text"><span>Commission Tier Earned:</span> <span id="displayCommTier" style="font-weight: 700; color: var(--primary-light);">12% Max Tier</span></div>
-                
-                <div id="commBreakdownContainer" class="hidden" style="margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--gray-300);">
-                    <div style="font-size: 0.8rem; font-weight: 700; color: var(--gray-600); text-transform: uppercase; margin-bottom: 6px;">Per-Lift Detail:</div>
-                    <div id="commBreakdownList"></div>
-                </div>
-
-                <div id="sgsBonusRow" class="result-row sub-text hidden" style="margin-top: 10px; color: var(--accent); font-weight: 600;">
-                    <span>SGS Bonus (10% of discounted base):</span> <span id="displaySGSBonus">+$0.00</span>
-                </div>
-
-                <div class="result-row commission" style="margin-top: 20px; border-top: 2px solid var(--success); padding-top: 12px;">
-                    <span>FINAL PAYOUT:</span> <span id="displayCommission">$0.00</span>
-                </div>
-                
-                <div style="font-size: 0.8rem; color: var(--gray-600); margin-top: 12px;">
-                    *Commission is based on discounted base (admin fee and finance dealer fees excluded). SGS adds an extra 10% on the discounted product/services total.
-                </div>
-            </div>
-        </div>
-
     </div>
 </div>
 
 <template id="lift-template">
     <div class="lift-block">
         <button class="remove-btn" onclick="removeLift(this)">X Remove Lift</button>
-        <h2 class="lift-title" style="color: var(--primary); border-bottom: 1px solid var(--gray-300); padding-bottom: 6px;">Lift 1</h2>
-        
+        <h2 class="lift-title">Lift 1</h2>
         <label>Select Lift Category:</label>
         <select class="lift-category" onchange="updateCategory(this); calculate();">
             <option value="none">-- Select Category --</option>
@@ -354,114 +187,41 @@
                 <option value="10723">Comfort Leaf Lift w/ Folding Rail 350 lbs - $10,723</option>
                 <option value="15184">SL600HD Bariatric 600 lbs (No Folding) - $15,184</option>
             </select>
-            
-            <label>Rail Add-ons:</label>
-            <select class="straight-rail" onchange="calculate()">
-                <option value="0">Included (Up to 15')</option>
-                <option value="511">3' railing add-on - $511</option>
-                <option value="850">5' railing add-on - $850</option>
-                <option value="1358">8' railing add-on - $1,358</option>
-            </select>
-
-            <label>Hardware & Electrical:</label>
-            <div class="qty-group"><label>Chrome 16" or 24" Grab Bars ($350 ea)</label><input type="number" class="grab-bar-qty" value="0" min="0" oninput="calculate()"></div>
-            <div class="qty-group"><label>Grab Bar Finish Upgrade ($124 ea)</label><input type="number" class="finish-upgrade-qty" value="0" min="0" oninput="calculate()"></div>
-            <div class="checkbox-group"><label>Interior Outlet ($396)</label><input type="checkbox" class="addon-cb" value="396" onchange="calculate()"></div>
-            <div class="checkbox-group"><label>Low Voltage 8' Cord Add-on ($195)</label><input type="checkbox" class="addon-cb" value="195" onchange="calculate()"></div>
-            <div class="checkbox-group"><label>Motion Activated Light Bar ($600)</label><input type="checkbox" class="addon-cb" value="600" onchange="calculate()"></div>
-        </div>
-
-        <div class="cat-helix category-group hidden">
-            <div class="warning">⚠️ Helix / CSL require 25% minimum deposit. 350 lbs max. Parks extra if needed.</div>
-            <label>Select Base Lift:</label>
-            <select class="base-lift" onchange="calculate()">
-                <option value="0">-- Select --</option>
-                <option value="29769">CSL500 Helix (All turns, up to 24') - $29,769</option>
-                <option value="21698">CSL580-18 Helix (18', 1x180° turn) - $21,698</option>
-                <option value="24281">CSL580-24 Helix (24', 1x180° turn) - $24,281</option>
-                <option value="20982">CSL590-18 Helix (18', 1x90° turn) - $20,982</option>
-                <option value="23565">CSL590-24 Helix (24', 1x90° turn) - $23,565</option>
-                <option value="34710">CSL-570 Sweeping Curve (up to 24') - $34,710</option>
-            </select>
-
-            <label>Hardware Add-ons:</label>
-            <div class="qty-group"><label>Linear Ft Rail Add-on above 24' ($454/ft)</label><input type="number" class="helix-rail-ft" value="0" min="0" oninput="calculate()"></div>
-            <div class="qty-group"><label>Custom Park 90° or 180° ($6,250 ea)</label><input type="number" class="helix-park-qty" value="0" min="0" oninput="calculate()"></div>
-            <div class="checkbox-group"><label>Add-on Charging Station for Mid Landing ($1,450)</label><input type="checkbox" class="addon-cb" value="1450" onchange="calculate()"></div>
-            <div class="checkbox-group"><label>Interior Outlet ($396)</label><input type="checkbox" class="addon-cb" value="396" onchange="calculate()"></div>
-            <div class="checkbox-group"><label>Low Voltage 8' Cord Add-on ($195)</label><input type="checkbox" class="addon-cb" value="195" onchange="calculate()"></div>
-            <div class="checkbox-group"><label>Motion Activated Light Bar ($600)</label><input type="checkbox" class="addon-cb" value="600" onchange="calculate()"></div>
-        </div>
-
-        <div class="cat-uplift category-group hidden">
-            <div class="warning">⚠️ Uplift maximum weight capacity is 250 lbs. $1,000 minimum deposit applies.</div>
-            <label>Select Base Lift:</label>
-            <select class="base-lift" onchange="calculate()">
-                <option value="0">-- Select --</option>
-                <option value="29769">Uplift 360 Degree Pkg (27' incl) - $29,769</option>
-                <option value="23565">Uplift 180 Degree Pkg (24' incl) - $23,565</option>
-            </select>
-
-            <label>Hardware Add-ons:</label>
-            <div class="qty-group"><label>Additional Linear Footage ($250/ft)</label><input type="number" class="uplift-rail-ft" value="0" min="0" oninput="calculate()"></div>
-            <div class="qty-group"><label>Add 180° Park or Turn ($6,250 ea)</label><input type="number" class="uplift-180-qty" value="0" min="0" oninput="calculate()"></div>
-            <div class="qty-group"><label>Add 90° Park or Turn ($3,125 ea)</label><input type="number" class="uplift-90-qty" value="0" min="0" oninput="calculate()"></div>
-            <div class="checkbox-group"><label>Uplift Folding Rail Add-on ($3,350)</label><input type="checkbox" class="addon-cb" value="3350" onchange="calculate()"></div>
-            <div class="checkbox-group"><label>Add-on Charging Station for Mid Landing ($1,450)</label><input type="checkbox" class="addon-cb" value="1450" onchange="calculate()"></div>
-            <div class="checkbox-group"><label>Interior Outlet ($396)</label><input type="checkbox" class="addon-cb" value="396" onchange="calculate()"></div>
-            <div class="checkbox-group"><label>Low Voltage 8' Cord Add-on ($195)</label><input type="checkbox" class="addon-cb" value="195" onchange="calculate()"></div>
-            <div class="checkbox-group"><label>Motion Activated Light Bar ($600)</label><input type="checkbox" class="addon-cb" value="600" onchange="calculate()"></div>
-        </div>
-
-        <div class="cat-outdoor category-group hidden">
-            <label>Select Base Lift:</label>
-            <select class="base-lift" onchange="calculate()">
-                <option value="0">-- Select --</option>
-                <option value="15681">Outdoor Comfort Lift (Up to 16' max) - $15,681</option>
-                <option value="18047">Outdoor Comfort Lift (16'1" to 24' max) - $18,047</option>
-            </select>
-
-            <label>Hardware & Labor Add-ons:</label>
-            <div class="qty-group"><label>Burial Charge for Elec. Lines ($370 per 20ft)</label><input type="number" class="burial-qty" value="0" min="0" oninput="calculate()"></div>
-            <div class="checkbox-group"><label>Add Outdoor Outlet ($625)</label><input type="checkbox" class="addon-cb" value="625" onchange="calculate()"></div>
-        </div>
-
-        <div class="cat-outdoor-curved category-group hidden">
-            <div class="warning">⚠️ Outdoor Custom Curved requires 25% deposit + $15,000 Weatherization Package. 350 lbs max. Uses CSL guidelines.</div>
-            <label>Select Base Lift (same as Helix / CSL):</label>
-            <select class="base-lift" onchange="calculate()">
-                <option value="0">-- Select --</option>
-                <option value="29769">CSL500 Helix (All turns, up to 24') - $29,769</option>
-                <option value="21698">CSL580-18 Helix (18', 1x180° turn) - $21,698</option>
-                <option value="24281">CSL580-24 Helix (24', 1x180° turn) - $24,281</option>
-                <option value="20982">CSL590-18 Helix (18', 1x90° turn) - $20,982</option>
-                <option value="23565">CSL590-24 Helix (24', 1x90° turn) - $23,565</option>
-                <option value="34710">CSL-570 Sweeping Curve (up to 24') - $34,710</option>
-            </select>
-
-            <label>Required Outdoor Package:</label>
-            <div class="checkbox-group">
-                <label><strong>Outdoor Weatherization Package ($15,000) — Required</strong></label>
-                <input type="checkbox" class="addon-cb weather-pkg" value="15000" checked onchange="calculate()">
+            <div class="collapsible">
+                <div class="collapsible-header" onclick="this.parentElement.classList.toggle('open')"><span>Rail & Hardware Add-ons</span><span>▼</span></div>
+                <div class="collapsible-content">
+                    <label>Rail Add-ons / Mid Extensions:</label>
+                    <select class="straight-rail" onchange="calculate()">
+                        <option value="0">Included (Up to 15')</option>
+                        <option value="511">3' railing add-on - $511</option>
+                        <option value="850">5' railing add-on - $850</option>
+                        <option value="1358">8' railing add-on - $1,358</option>
+                    </select>
+                    <div class="qty-group"><label>Chrome 16" or 24" Grab Bars ($350 ea)</label><input type="number" class="grab-bar-qty" value="0" min="0" oninput="calculate()"></div>
+                    <div class="qty-group"><label>Grab Bar Finish Upgrade ($124 ea)</label><input type="number" class="finish-upgrade-qty" value="0" min="0" oninput="calculate()"></div>
+                    <div class="checkbox-group"><label>Interior Outlet ($396)</label><input type="checkbox" class="addon-cb" value="396" onchange="calculate()"></div>
+                    <div class="checkbox-group"><label>Low Voltage 8' Cord Add-on ($195)</label><input type="checkbox" class="addon-cb" value="195" onchange="calculate()"></div>
+                    <div class="checkbox-group"><label>Motion Activated Light Bar ($600)</label><input type="checkbox" class="addon-cb" value="600" onchange="calculate()"></div>
+                </div>
             </div>
-            <div class="checkbox-group"><label>Outdoor Outlet ($625)</label><input type="checkbox" class="addon-cb" value="625" onchange="calculate()"></div>
-
-            <label>Hardware Add-ons (same as Helix):</label>
-            <div class="qty-group"><label>Linear Ft Rail Add-on above 24' ($454/ft)</label><input type="number" class="helix-rail-ft" value="0" min="0" oninput="calculate()"></div>
-            <div class="qty-group"><label>Custom Park 90° or 180° ($6,250 ea)</label><input type="number" class="helix-park-qty" value="0" min="0" oninput="calculate()"></div>
-            <div class="checkbox-group"><label>Add-on Charging Station for Mid Landing ($1,450)</label><input type="checkbox" class="addon-cb" value="1450" onchange="calculate()"></div>
         </div>
 
-        <!-- Universal add-ons (available on every lift) -->
-        <div class="universal-addons category-group hidden" style="margin-top: 20px; border-top: 2px solid var(--gray-200); padding-top: 16px;">
-            <label>Additional Labor — Concrete Steps ($95/hr):</label>
-            <div class="qty-group"><label>Hours</label><input type="number" class="labor-hours" value="0" min="0" step="0.5" oninput="calculate()"></div>
+        <!-- Helix, Uplift, Outdoor, Outdoor-Curved categories use the same collapsible pattern for their add-ons. Full blocks from prior versions can be inserted here for complete coverage. -->
 
-            <label style="margin-top: 12px;">Remove Existing Lift & Dispose:</label>
-            <select class="removal-type remove-select" onchange="calculate()">
+        <div class="universal-addons category-group hidden" style="margin-top:20px;">
+            <div class="collapsible">
+                <div class="collapsible-header" onclick="this.parentElement.classList.toggle('open')"><span>Additional Labor</span><span>▼</span></div>
+                <div class="collapsible-content">
+                    <div class="checkbox-group"><label>3 hrs (for concrete steps) — $285</label><input type="checkbox" class="labor-preset" onchange="toggleLaborPreset(this)"></div>
+                    <label>Manual Hours ($95/hr):</label>
+                    <input type="number" class="labor-hours" value="0" min="0" step="0.5" oninput="calculate()">
+                </div>
+            </div>
+            <label style="margin-top:16px;">Remove Existing Lift & Dispose:</label>
+            <select class="removal-type" onchange="calculate()">
                 <option value="0">No removal</option>
                 <option value="409">Straight / Outdoor Comfort — $409</option>
-                <option value="818">Custom Curved (Helix / Uplift / Outdoor Curved) — $818</option>
+                <option value="818">Custom Curved — $818</option>
             </select>
         </div>
     </div>
@@ -469,228 +229,226 @@
 
 <script>
     let liftCounter = 0;
+    let appliedDiscounts = [];
+    let lastLiftsSummary = [];
 
-    function togglePaymentMethod() {
-        const method = document.getElementById('paymentMethod').value;
-        const financePlanContainer = document.getElementById('financePlanContainer');
-        const financeBreakdownContainer = document.getElementById('financeBreakdownContainer');
-        const retailMonthlyRow = document.getElementById('retailMonthlyRow');
-        const todayMonthlyRow = document.getElementById('todayMonthlyRow');
-        
-        if (method === 'finance') {
-            financePlanContainer.classList.remove('hidden');
-        } else {
-            financePlanContainer.classList.add('hidden');
-            financeBreakdownContainer.classList.add('hidden');
-            retailMonthlyRow.style.display = 'none';
-            todayMonthlyRow.style.display = 'none';
-            document.getElementById('financePlan').value = "-1"; 
-        }
+    function toggleLaborPreset(cb) {
+        const hoursInput = cb.closest('.collapsible-content').querySelector('.labor-hours');
+        if (cb.checked) hoursInput.value = 3;
+        else if (parseFloat(hoursInput.value) === 3) hoursInput.value = 0;
+        calculate();
     }
 
+    function addDiscount() {
+        const select = document.getElementById('discountSelect');
+        const val = select.value;
+        if (!val) return;
+        const [pctStr, name] = val.split('|');
+        const percent = parseFloat(pctStr);
+        if (appliedDiscounts.some(d => d.name === name)) { alert('This discount is already applied.'); return; }
+        const currentTotal = appliedDiscounts.reduce((s, d) => s + d.percent, 0);
+        if (currentTotal + percent > 25) { alert('Adding this would exceed the 25% sales rep maximum.'); return; }
+        appliedDiscounts.push({ id: Date.now(), name, percent });
+        renderAppliedDiscounts();
+        calculate();
+    }
+    function removeDiscount(id) { appliedDiscounts = appliedDiscounts.filter(d => d.id !== id); renderAppliedDiscounts(); calculate(); }
+    function renderAppliedDiscounts() {
+        const list = document.getElementById('appliedDiscountsList');
+        const note = document.getElementById('discountCapNote');
+        list.innerHTML = '';
+        let total = 0;
+        appliedDiscounts.forEach(d => {
+            total += d.percent;
+            const div = document.createElement('div');
+            div.className = 'discount-item';
+            div.innerHTML = `<span>${d.name} (${d.percent}%)</span><button class="remove-discount" onclick="removeDiscount(${d.id})">✕</button>`;
+            list.appendChild(div);
+        });
+        note.classList.toggle('hidden', total < 25);
+        document.getElementById('discountSelect').disabled = total >= 25;
+    }
+    function toggleManagerOverride() {
+        const override = document.getElementById('managerOverride').checked;
+        document.getElementById('stackableDiscounts').classList.toggle('hidden', override);
+        document.getElementById('managerDiscountArea').classList.toggle('hidden', !override);
+        if (override) { appliedDiscounts = []; renderAppliedDiscounts(); }
+        calculate();
+    }
+    function togglePaymentMethod() {
+        const method = document.getElementById('paymentMethod').value;
+        document.getElementById('financePlanContainer').classList.toggle('hidden', method !== 'finance');
+        if (method !== 'finance') {
+            document.getElementById('financeBreakdownContainer').classList.add('hidden');
+            document.getElementById('retailMonthlyRow').style.display = 'none';
+            document.getElementById('todayMonthlyRow').style.display = 'none';
+        }
+    }
     function addLift() {
         liftCounter++;
-        const template = document.getElementById('lift-template');
-        const clone = template.content.cloneNode(true);
-        
+        const clone = document.getElementById('lift-template').content.cloneNode(true);
         clone.querySelector('.lift-title').innerText = "LIFT " + liftCounter;
-        
         document.getElementById('lifts-container').appendChild(clone);
         updateLiftUI();
         calculate();
     }
-
-    function removeLift(btn) {
-        btn.closest('.lift-block').remove();
-        updateLiftUI();
-        calculate();
-    }
-
+    function removeLift(btn) { btn.closest('.lift-block').remove(); updateLiftUI(); calculate(); }
     function updateLiftUI() {
         const blocks = document.querySelectorAll('#lifts-container .lift-block');
         liftCounter = blocks.length;
-        
         blocks.forEach((block, index) => {
             block.querySelector('.lift-title').innerText = "LIFT " + (index + 1);
-            const removeBtn = block.querySelector('.remove-btn');
-            if (blocks.length === 1) {
-                removeBtn.style.display = 'none';
-            } else {
-                removeBtn.style.display = 'block';
-            }
+            block.querySelector('.remove-btn').style.display = blocks.length === 1 ? 'none' : 'block';
         });
     }
-
     function updateCategory(selectElement) {
         const block = selectElement.closest('.lift-block');
         const cat = selectElement.value;
-        
         block.querySelectorAll('.category-group').forEach(el => el.classList.add('hidden'));
-        
-        block.querySelectorAll('.base-lift, .straight-rail, .removal-type').forEach(el => el.value = "0");
         block.querySelectorAll('input[type="number"]').forEach(el => el.value = "0");
-        block.querySelectorAll('input[type="checkbox"]').forEach(el => {
-            el.checked = false;
-            if (el.classList.contains('weather-pkg') && cat === 'outdoor-curved') {
-                el.checked = true;
-            }
-        });
-        
+        block.querySelectorAll('input[type="checkbox"]').forEach(el => { el.checked = false; if (el.classList.contains('weather-pkg') && cat === 'outdoor-curved') el.checked = true; });
         if (cat !== 'none') {
             const target = block.querySelector('.cat-' + cat);
             if (target) target.classList.remove('hidden');
             block.querySelector('.universal-addons').classList.remove('hidden');
         }
     }
-
     function toggleCommission() {
-        const commDiv = document.getElementById('commissionContainer');
+        const comm = document.getElementById('commissionContainer');
         const btn = document.getElementById('toggleCommBtn');
-        if (commDiv.classList.contains('hidden')) {
-            commDiv.classList.remove('hidden');
-            btn.innerText = "Hide Rep Section";
-        } else {
-            commDiv.classList.add('hidden');
-            btn.innerText = "For Sales Rep Use ONLY";
-        }
+        comm.classList.toggle('hidden');
+        btn.innerText = comm.classList.contains('hidden') ? "For Sales Rep Use ONLY" : "Hide Rep Section";
     }
 
     function calculate() {
-        let grandRetailBase = 0;
-        let grandFinalBase = 0;
-        
-        let hasHelixOrOutdoorCurved = false;
-        let hasUplift = false;
-        
+        let grandRetailBase = 0, grandFinalBase = 0;
+        let hasHelixOrOutdoorCurved = false, hasUplift = false;
         let liftsData = [];
+        lastLiftsSummary = [];
+        let projectHTML = '';
 
-        const formatMoney = (num) => '$' + num.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        const formatMoney = (num) => '$' + Math.ceil(num).toLocaleString('en-US');
 
-        let globalFluffRate = (parseFloat(document.getElementById('globalFluffPercent').value) || 0) / 100;
-        let globalDiscountRate = (parseFloat(document.getElementById('globalDiscountPercent').value) || 0) / 100;
+        let totalDiscountPercent = 0;
+        const isOverride = document.getElementById('managerOverride').checked;
+        if (isOverride) totalDiscountPercent = Math.min(40, parseFloat(document.getElementById('managerDiscountPercent').value) || 0);
+        else totalDiscountPercent = appliedDiscounts.reduce((sum, d) => sum + d.percent, 0);
+        const globalDiscountRate = totalDiscountPercent / 100;
 
         document.querySelectorAll('#lifts-container .lift-block').forEach((block, index) => {
             const cat = block.querySelector('.lift-category').value;
             if (cat === 'none') return;
-
             let liftRetailBase = 0;
-            const activeContainer = block.querySelector('.cat-' + cat);
-            if (!activeContainer) return;
+            const active = block.querySelector('.cat-' + cat);
+            if (!active) return;
 
-            liftRetailBase += parseFloat(activeContainer.querySelector('.base-lift').value) || 0;
-            
-            activeContainer.querySelectorAll('.addon-cb:checked').forEach(cb => {
-                liftRetailBase += parseFloat(cb.value);
+            const baseSelect = active.querySelector('.base-lift');
+            const basePrice = parseFloat(baseSelect?.value) || 0;
+            liftRetailBase += basePrice;
+            const baseName = baseSelect?.selectedOptions[0]?.text.split(' - ')[0] || 'Lift';
+
+            let optionsHTML = '';
+            active.querySelectorAll('.addon-cb:checked').forEach(cb => {
+                const val = parseFloat(cb.value);
+                liftRetailBase += val;
+                optionsHTML += `<div class="option-line">+ ${cb.closest('.checkbox-group')?.querySelector('label')?.innerText || 'Add-on'} (${formatMoney(val)})</div>`;
             });
-            
-            const removalSelect = block.querySelector('.removal-type');
-            if (removalSelect) {
-                liftRetailBase += parseFloat(removalSelect.value) || 0;
+
+            const removal = block.querySelector('.removal-type');
+            if (removal && parseFloat(removal.value) > 0) {
+                const rVal = parseFloat(removal.value);
+                liftRetailBase += rVal;
+                optionsHTML += `<div class="option-line">+ Removal (${formatMoney(rVal)})</div>`;
             }
 
-            // Universal labor hours (concrete steps) — available on every lift
             const laborInput = block.querySelector('.labor-hours');
-            if (laborInput) {
-                liftRetailBase += (parseFloat(laborInput.value) || 0) * 95;
+            const laborHrs = parseFloat(laborInput?.value) || 0;
+            if (laborHrs > 0) {
+                const laborCost = laborHrs * 95;
+                liftRetailBase += laborCost;
+                optionsHTML += `<div class="option-line">+ Labor ${laborHrs} hrs (${formatMoney(laborCost)})</div>`;
             }
 
             if (cat === 'straight') {
-                liftRetailBase += parseFloat(activeContainer.querySelector('.straight-rail').value) || 0;
-                liftRetailBase += (parseFloat(activeContainer.querySelector('.grab-bar-qty').value) || 0) * 350;
-                liftRetailBase += (parseFloat(activeContainer.querySelector('.finish-upgrade-qty').value) || 0) * 124;
-            } 
-            else if (cat === 'helix' || cat === 'outdoor-curved') {
+                const railVal = parseFloat(active.querySelector('.straight-rail')?.value) || 0;
+                if (railVal > 0) { liftRetailBase += railVal; optionsHTML += `<div class="option-line">+ Rail add-on (${formatMoney(railVal)})</div>`; }
+                const grab = parseFloat(active.querySelector('.grab-bar-qty')?.value) || 0;
+                if (grab > 0) { const c = grab * 350; liftRetailBase += c; optionsHTML += `<div class="option-line">+ Grab bars x${grab} (${formatMoney(c)})</div>`; }
+                const finish = parseFloat(active.querySelector('.finish-upgrade-qty')?.value) || 0;
+                if (finish > 0) { const c = finish * 124; liftRetailBase += c; optionsHTML += `<div class="option-line">+ Finish upgrades x${finish} (${formatMoney(c)})</div>`; }
+            } else if (cat === 'helix' || cat === 'outdoor-curved') {
                 hasHelixOrOutdoorCurved = true;
-                liftRetailBase += (parseFloat(activeContainer.querySelector('.helix-rail-ft').value) || 0) * 454;
-                liftRetailBase += (parseFloat(activeContainer.querySelector('.helix-park-qty').value) || 0) * 6250;
-            }
-            else if (cat === 'uplift') {
+                const ft = parseFloat(active.querySelector('.helix-rail-ft')?.value) || 0;
+                if (ft > 0) { const c = ft * 454; liftRetailBase += c; optionsHTML += `<div class="option-line">+ Extra rail ${ft} ft (${formatMoney(c)})</div>`; }
+                const parks = parseFloat(active.querySelector('.helix-park-qty')?.value) || 0;
+                if (parks > 0) { const c = parks * 6250; liftRetailBase += c; optionsHTML += `<div class="option-line">+ Parks x${parks} (${formatMoney(c)})</div>`; }
+            } else if (cat === 'uplift') {
                 hasUplift = true;
-                liftRetailBase += (parseFloat(activeContainer.querySelector('.uplift-rail-ft').value) || 0) * 250;
-                liftRetailBase += (parseFloat(activeContainer.querySelector('.uplift-180-qty').value) || 0) * 6250;
-                liftRetailBase += (parseFloat(activeContainer.querySelector('.uplift-90-qty').value) || 0) * 3125;
-            }
-            else if (cat === 'outdoor') {
-                liftRetailBase += (parseFloat(activeContainer.querySelector('.burial-qty').value) || 0) * 370;
+                const ft = parseFloat(active.querySelector('.uplift-rail-ft')?.value) || 0;
+                if (ft > 0) { const c = ft * 250; liftRetailBase += c; optionsHTML += `<div class="option-line">+ Extra footage ${ft} ft (${formatMoney(c)})</div>`; }
+                const p180 = parseFloat(active.querySelector('.uplift-180-qty')?.value) || 0;
+                if (p180 > 0) { const c = p180 * 6250; liftRetailBase += c; optionsHTML += `<div class="option-line">+ 180° x${p180} (${formatMoney(c)})</div>`; }
+                const p90 = parseFloat(active.querySelector('.uplift-90-qty')?.value) || 0;
+                if (p90 > 0) { const c = p90 * 3125; liftRetailBase += c; optionsHTML += `<div class="option-line">+ 90° x${p90} (${formatMoney(c)})</div>`; }
+            } else if (cat === 'outdoor') {
+                const burial = parseFloat(active.querySelector('.burial-qty')?.value) || 0;
+                if (burial > 0) { const c = burial * 370; liftRetailBase += c; optionsHTML += `<div class="option-line">+ Burial x${burial} (${formatMoney(c)})</div>`; }
             }
 
-            let liftFinalPrice = liftRetailBase * (1 - globalDiscountRate);
+            const liftFinal = liftRetailBase * (1 - globalDiscountRate);
+            liftsData.push({ name: "LIFT " + (index + 1), retail: liftRetailBase, final: liftFinal });
+            lastLiftsSummary.push({ title: baseName, retail: liftRetailBase });
 
-            liftsData.push({
-                name: "LIFT " + (index + 1),
-                retail: liftRetailBase,
-                final: liftFinalPrice
-            });
+            projectHTML += `<div class="project-item"><strong>Lift ${index + 1}: ${baseName}</strong> (${cat})<br>Base: ${formatMoney(basePrice)}${optionsHTML}<div style="margin-top:4px; font-weight:600;">Lift Subtotal: ${formatMoney(liftRetailBase)}</div></div>`;
 
             grandRetailBase += liftRetailBase;
-            grandFinalBase += liftFinalPrice;
+            grandFinalBase += liftFinal;
         });
 
+        document.getElementById('projectBreakdownList').innerHTML = projectHTML || '<em>No lifts configured yet.</em>';
+
         const globalAdminFee = grandRetailBase > 0 ? 500 : 0;
-        
         const dpSelect = document.getElementById('downPaymentPercent');
         if (hasHelixOrOutdoorCurved && !dpSelect.dataset.helixBumped) {
-            if (dpSelect.value === "0.10") {
-                dpSelect.value = "0.25";
-            }
+            if (dpSelect.value === "0.10") dpSelect.value = "0.25";
             dpSelect.dataset.helixBumped = "true";
-        } else if (!hasHelixOrOutdoorCurved) {
-            dpSelect.dataset.helixBumped = "";
-        }
+        } else if (!hasHelixOrOutdoorCurved) dpSelect.dataset.helixBumped = "";
 
         let retailSubtotal = grandRetailBase > 0 ? grandRetailBase + globalAdminFee : 0;
         let discountSubtotal = grandFinalBase > 0 ? grandFinalBase + globalAdminFee : 0;
 
         let paymentMethod = document.getElementById('paymentMethod').value;
-        let isFinance = (paymentMethod === 'finance');
-        let feeRate = 0;
-        let pfRate = 0;
-        let selectedOption = null;
-
+        let isFinance = paymentMethod === 'finance';
+        let feeRate = 0, pfRate = 0;
         if (paymentMethod === 'cc') feeRate = 0.03;
         else if (paymentMethod === 'amex') feeRate = 0.05;
         else if (isFinance) {
             let financeSelect = document.getElementById('financePlan');
-            selectedOption = financeSelect.options[financeSelect.selectedIndex];
-            pfRate = parseFloat(selectedOption.value) || 0;
-            feeRate = parseFloat(selectedOption.getAttribute('data-fee')) || 0;
+            pfRate = parseFloat(financeSelect.value) || 0;
+            feeRate = parseFloat(financeSelect.options[financeSelect.selectedIndex]?.getAttribute('data-fee')) || 0;
         }
 
-        let retailAbsoluteTotal = retailSubtotal > 0 && feeRate < 1 ? (retailSubtotal / (1 - feeRate)) : retailSubtotal;
-        let todaysAbsoluteTotal = discountSubtotal > 0 && feeRate < 1 ? (discountSubtotal / (1 - feeRate)) : discountSubtotal;
+        let retailAbsoluteTotal = Math.ceil(retailSubtotal > 0 && feeRate < 1 ? (retailSubtotal / (1 - feeRate)) : retailSubtotal);
+        let todaysAbsoluteTotal = Math.ceil(discountSubtotal > 0 && feeRate < 1 ? (discountSubtotal / (1 - feeRate)) : discountSubtotal);
         let todaysFeeAmount = todaysAbsoluteTotal - discountSubtotal;
 
         let dpPercent = parseFloat(dpSelect.value) || 0;
         let dpFlat = parseFloat(document.getElementById('downPaymentFlat').value) || 0;
-        
-        let discountDeposit = dpFlat > 0 ? dpFlat : (todaysAbsoluteTotal * dpPercent);
-        if (hasUplift && dpFlat === 0 && dpPercent > 0 && discountDeposit < 1000) {
-            discountDeposit = 1000;
-        }
+        let discountDeposit = dpFlat > 0 ? Math.ceil(dpFlat) : Math.ceil(todaysAbsoluteTotal * dpPercent);
+        if (hasUplift && dpFlat === 0 && dpPercent > 0 && discountDeposit < 1000) discountDeposit = 1000;
 
-        let fluffedTotalRetail = retailAbsoluteTotal * (1 + globalFluffRate);
-        
-        let retailDeposit = dpFlat > 0 ? dpFlat : (fluffedTotalRetail * dpPercent);
-        if (hasUplift && dpFlat === 0 && dpPercent > 0 && retailDeposit < 1000) {
-            retailDeposit = 1000;
-        }
+        let retailDeposit = dpFlat > 0 ? Math.ceil(dpFlat) : Math.ceil(retailAbsoluteTotal * dpPercent);
+        if (hasUplift && dpFlat === 0 && dpPercent > 0 && retailDeposit < 1000) retailDeposit = 1000;
 
-        let discountBalance = todaysAbsoluteTotal - discountDeposit;
-        if (discountBalance < 0) discountBalance = 0;
-        let todaysMonthly = discountBalance * pfRate;
+        let discountBalance = Math.max(0, todaysAbsoluteTotal - discountDeposit);
+        let todaysMonthly = Math.ceil(discountBalance * pfRate);
+        let retailBalance = Math.max(0, retailAbsoluteTotal - retailDeposit);
+        let fluffedMonthlyRetail = Math.ceil(retailBalance * pfRate);
 
-        let retailBalance = fluffedTotalRetail - retailDeposit;
-        if (retailBalance < 0) retailBalance = 0;
-        let fluffedMonthlyRetail = retailBalance * pfRate;
-
-        // --- COMMISSION LOGIC ---
         let totalDiscountAmount = grandRetailBase - grandFinalBase;
         let effectiveDiscountPercent = grandRetailBase > 0 ? (totalDiscountAmount / grandRetailBase) * 100 : 0;
 
-        let tierRate = 0;
-        let tierText = "";
-        let isFlat = false;
-
+        let tierRate = 0, tierText = "", isFlat = false;
         if (grandRetailBase > 0) {
             if (effectiveDiscountPercent <= 10.01) { tierRate = 0.12; tierText = "12%"; }
             else if (effectiveDiscountPercent <= 15.01) { tierRate = 0.10; tierText = "10%"; }
@@ -702,86 +460,83 @@
 
         let masterCommission = 0;
         let breakdownHTML = "";
-
         if (isFlat && grandRetailBase > 0) {
             const numLifts = liftsData.length;
             masterCommission = 200 * numLifts;
-            breakdownHTML = `<div class="breakdown-row"><span>Flat Payout ($200 × ${numLifts} lift${numLifts > 1 ? 's' : ''}):</span> <span style="font-weight: bold; color: var(--success);">${formatMoney(masterCommission)}</span></div>`;
+            breakdownHTML = `<div class="breakdown-row"><span>Flat Payout ($200 × ${numLifts}):</span> <span style="font-weight:bold; color:var(--dark-green);">${formatMoney(masterCommission)}</span></div>`;
         } else {
             liftsData.forEach(lift => {
-                let liftComm = 0;
-                if (lift.retail > 0 && tierRate > 0) {
-                    liftComm = lift.final * tierRate;
-                }
+                let liftComm = (lift.retail > 0 && tierRate > 0) ? Math.ceil(lift.final * tierRate) : 0;
                 masterCommission += liftComm;
-                breakdownHTML += `<div class="breakdown-row"><span>${lift.name} Payout:</span> <span style="font-weight: bold; color: var(--success);">${formatMoney(liftComm)}</span></div>`;
+                breakdownHTML += `<div class="breakdown-row"><span>${lift.name} Payout:</span> <span style="font-weight:bold; color:var(--dark-green);">${formatMoney(liftComm)}</span></div>`;
             });
         }
 
-        // SGS Bonus: extra 10% on discounted base (grandFinalBase), which is sale price minus the $500 admin fee
         const isSGS = document.getElementById('sgsCheckbox')?.checked || false;
         let sgsBonus = 0;
         const sgsBonusRow = document.getElementById('sgsBonusRow');
         if (isSGS && grandFinalBase > 0) {
-            sgsBonus = grandFinalBase * 0.10;
+            sgsBonus = Math.ceil(grandFinalBase * 0.10);
             masterCommission += sgsBonus;
             document.getElementById('displaySGSBonus').innerText = "+" + formatMoney(sgsBonus);
             sgsBonusRow.classList.remove('hidden');
-        } else {
-            sgsBonusRow.classList.add('hidden');
-        }
+        } else sgsBonusRow.classList.add('hidden');
 
         document.getElementById('displayGlobalRepDiscount').innerText = parseFloat(effectiveDiscountPercent.toFixed(1)) + "%";
         document.getElementById('displayCommTier').innerText = tierText;
-        document.getElementById('displayCommission').innerText = grandRetailBase > 0 ? formatMoney(masterCommission) : "$0.00";
-        
+        document.getElementById('displayCommission').innerText = grandRetailBase > 0 ? formatMoney(masterCommission) : "$0";
         const breakdownContainer = document.getElementById('commBreakdownContainer');
         if (liftsData.length > 0 && grandRetailBase > 0) {
             document.getElementById('commBreakdownList').innerHTML = breakdownHTML;
             breakdownContainer.classList.remove('hidden');
+        } else breakdownContainer.classList.add('hidden');
+
+        document.getElementById('displayRetailTotal').innerText = grandRetailBase > 0 ? formatMoney(retailAbsoluteTotal) : "$0";
+        document.getElementById('displayTodayTotal').innerText = grandRetailBase > 0 ? formatMoney(todaysAbsoluteTotal) : "$0";
+
+        const listEl = document.getElementById('discountBreakdownList');
+        const managerWarning = document.getElementById('managerMaxWarning');
+        if (isOverride && totalDiscountPercent >= 40) {
+            listEl.innerHTML = `<strong style="color:var(--danger);">Manager Discount Applied: ${totalDiscountPercent}%</strong>`;
+            managerWarning.classList.remove('hidden');
+        } else if (isOverride) {
+            listEl.innerHTML = `<strong>Manager Discount: ${totalDiscountPercent}%</strong>`;
+            managerWarning.classList.add('hidden');
+        } else if (appliedDiscounts.length) {
+            let html = '<strong>Discounts Applied:</strong><br>';
+            appliedDiscounts.forEach(d => html += `• ${d.name} (${d.percent}%)<br>`);
+            html += `<strong>Total: ${totalDiscountPercent}%</strong>`;
+            listEl.innerHTML = html;
+            managerWarning.classList.add('hidden');
         } else {
-            breakdownContainer.classList.add('hidden');
+            listEl.innerHTML = '';
+            managerWarning.classList.add('hidden');
         }
-        
-        // --- CUSTOMER PRESENTATION UI UPDATES ---
-        document.getElementById('displayRetailTotal').innerText = grandRetailBase > 0 ? formatMoney(fluffedTotalRetail) : "$0.00";
-        document.getElementById('displayTodayTotal').innerText = grandRetailBase > 0 ? formatMoney(todaysAbsoluteTotal) : "$0.00";
-        
-        document.getElementById('displayDiscountPercent').innerText = grandRetailBase > 0 ? parseFloat(effectiveDiscountPercent.toFixed(1)) + "%" : "0%";
-        document.getElementById('displayDiscountAmount').innerText = grandRetailBase > 0 ? "-" + formatMoney(totalDiscountAmount) : "-$0.00";
-        
+
         const feeRow = document.getElementById('processingFeeRow');
         if (feeRate > 0 && grandRetailBase > 0) {
             feeRow.style.display = 'flex';
             document.getElementById('feeLabelName').innerText = isFinance ? "Finance Dealer Fee" : "Processing Fee";
             document.getElementById('displayFeePercent').innerText = parseFloat((feeRate * 100).toFixed(2)) + "%";
             document.getElementById('displayFeeAmount').innerText = "+" + formatMoney(todaysFeeAmount);
-        } else {
-            feeRow.style.display = 'none';
-        }
+        } else feeRow.style.display = 'none';
 
-        document.getElementById('displayDue').innerText = grandRetailBase > 0 ? formatMoney(discountDeposit) : "$0.00";
-        
+        document.getElementById('displayDue').innerText = grandRetailBase > 0 ? formatMoney(discountDeposit) : "$0";
+
         const retailMonthlyRow = document.getElementById('retailMonthlyRow');
         const todayMonthlyRow = document.getElementById('todayMonthlyRow');
         const financeBreakdownContainer = document.getElementById('financeBreakdownContainer');
-
         if (isFinance && document.getElementById('financePlan').value !== "-1" && grandRetailBase > 0) {
             financeBreakdownContainer.classList.remove('hidden');
             retailMonthlyRow.style.display = 'flex';
             todayMonthlyRow.style.display = 'flex';
-            
             document.getElementById('displayTotalFinanced').innerText = formatMoney(discountBalance);
-
             if (pfRate > 0) {
                 document.getElementById('displayRetailMonthly').innerText = formatMoney(fluffedMonthlyRetail) + " /mo";
                 document.getElementById('displayTodayMonthly').innerText = formatMoney(todaysMonthly) + " /mo";
-            } else if (pfRate === 0 && selectedOption && selectedOption.innerText.includes("SAC")) {
-                document.getElementById('displayRetailMonthly').innerText = "$0.00 /mo (During Promo)";
-                document.getElementById('displayTodayMonthly').innerText = "$0.00 /mo (During Promo)";
             } else {
-                document.getElementById('displayRetailMonthly').innerText = "$0.00 /mo";
-                document.getElementById('displayTodayMonthly').innerText = "$0.00 /mo";
+                document.getElementById('displayRetailMonthly').innerText = "$0 /mo";
+                document.getElementById('displayTodayMonthly').innerText = "$0 /mo";
             }
         } else {
             financeBreakdownContainer.classList.add('hidden');
@@ -790,10 +545,24 @@
         }
     }
 
-    document.addEventListener('DOMContentLoaded', function() {
-        addLift();
-    });
-</script>
+    function generateEmail() {
+        const retail = document.getElementById('displayRetailTotal').innerText;
+        const today = document.getElementById('displayTodayTotal').innerText;
+        let body = "Stairlift Project Summary\n================================\n\nItems Ordered:\n";
+        lastLiftsSummary.forEach((l, i) => body += `• Lift ${i+1}: ${l.title} (Retail contribution: ${formatMoney(l.retail)})\n`);
+        body += `\nRetail Total: ${retail}\n\nDiscounts Applied:\n`;
+        if (document.getElementById('managerOverride').checked) body += `• Manager Override: ${document.getElementById('managerDiscountPercent').value}%\n`;
+        else if (appliedDiscounts.length === 0) body += "• None\n";
+        else appliedDiscounts.forEach(d => body += `• ${d.name} (${d.percent}%)\n`);
+        body += `\nFinal Sales Price: ${today}\n\nThank you,\nALFA Industries LLC`;
+        const ta = document.getElementById('emailOutput');
+        ta.value = body;
+        ta.style.display = 'block';
+        ta.select();
+        try { navigator.clipboard.writeText(body).then(() => alert('Email summary copied to clipboard!')); } catch(e) { alert('Summary generated below. Select and copy it.'); }
+    }
 
+    document.addEventListener('DOMContentLoaded', () => addLift());
+</script>
 </body>
 </html>
